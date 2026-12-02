@@ -1,0 +1,74 @@
+ECE524 validation results
+
+RTL lint: video_core and adv7511_config passed Verilator -Wall.
+Top-level interface lint passed using primitive blackbox declarations.
+Yosys hierarchy -check and check -assert passed. Yosys 0.9 warns about
+limited tristate support and represents real primitive parameters as strings;
+these structural checks do not validate MMCM operation or physical I/O.
+All source paths in the existing Vivado project resolve.
+
+Behavioral tests (Verilator 5.048):
+
+Frame 1 passed; next mode=0
+Frame 2 passed; next mode=0
+Frame 3 passed; next mode=1
+Frame 4 passed; next mode=2
+Frame 5 passed; next mode=3
+Frame 6 passed; next mode=4
+Frame 7 passed; next mode=5
+Frame 8 passed; next mode=6
+Frame 9 passed; next mode=7
+Frame 10 passed; next mode=8
+Frame 11 passed; next mode=9
+Frame 12 passed; next mode=10
+Frame 13 passed; next mode=11
+Frame 14 passed; next mode=12
+Frame 15 passed; next mode=13
+Frame 16 passed; next mode=14
+Frame 17 passed; next mode=15
+Frame 18 passed; next mode=15
+PASS: full frames, all controls, blanking, sync, 4:2:2 phase, mixing, reset
+- sim/tb_video.sv:86: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 446ms; walltime 31.552 s; speed 13.624 ms/s
+- Verilator: cpu 32.704 s on 1 threads; allocated 6 MB
+
+PASS: normal I2C initialization
+PASS: NACK recovery for byte 0
+PASS: NACK recovery for byte 1
+PASS: NACK recovery for byte 2
+PASS: clock stretching
+PASS: stuck-clock timeout and retry
+- sim/tb_i2c.sv:70: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 3ms; walltime 0.121 s; speed 20.171 ms/s
+- Verilator: cpu 0.126 s on 1 threads; allocated 6 MB
+
+Video core only, Yosys 0.9 synth_xilinx -family xc7:
+=== video_core ===
+
+   Number of wires:                430
+   Number of wire bits:           1039
+   Number of public wires:          23
+   Number of public wire bits:     190
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                897
+     FDRE                          107
+     LUT1                           63
+     LUT2                           92
+     LUT3                           52
+     LUT4                           45
+     LUT5                            4
+     LUT6                           60
+     MUXCY                         345
+     MUXF7                          18
+     MUXF8                           6
+     XORCY                         105
+
+
+This synthesis result excludes clocking, I2C, top-level I/O and physical routing.
+No RAM or DSP cells were inferred for the video core.
+Vivado implementation/timing and hardware testing have not been run.
+No bitstream has been generated.
